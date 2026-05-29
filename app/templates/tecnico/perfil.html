@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<link rel="stylesheet" href="{{ url_for('static', filename='css/tecnico/perfil.css') }}">
+<h2 class="title">👤 Mi Perfil</h2>
+
+<div class="profile-card">
+
+    <div class="avatar">
+        {{ usuario.nombre[0] }}
+    </div>
+
+    <div class="info">
+        <h4>{{ usuario.nombre }} {{ usuario.apellido }}</h4>
+        <p>{{ usuario.correo }}</p>
+        <p>📱 {{ usuario.celular }}</p>
+    </div>
+
+</div>
+
+{% endblock %}

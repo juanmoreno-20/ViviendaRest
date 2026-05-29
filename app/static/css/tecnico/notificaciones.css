@@ -1,0 +1,18 @@
+.notif-card {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #0f172a;
+    padding: 15px;
+    border-radius: 10px;
+    border: 1px solid #1e293b;
+    margin-bottom: 10px;
+}
+
+.btn-ver {
+    background: #3b82f6;
+    padding: 6px 12px;
+    border-radius: 6px;
+    color: white;
+    text-decoration: none;
+}

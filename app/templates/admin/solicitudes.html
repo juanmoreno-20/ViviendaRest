@@ -1,0 +1,108 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<link rel="stylesheet" href="{{ url_for('static', filename='css/admin/solicitudes.css') }}">
+
+<div class="container">
+
+    <h2 class="title">📋 Gestión de Solicitudes</h2>
+
+    <div class="table-container">
+
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Título</th>
+                    <th>Dirección</th>
+                    <th>Estado</th>
+                    <th>Técnico Asignado</th> 
+                    <th>Asignar Técnico</th>
+                    <th>Cambiar Estado</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for s in solicitudes %}
+                <tr>
+
+                    <td>{{ s.id }}</td>
+                    <td>{{ s.titulo }}</td>
+                    <td>{{ s.direccion }}</td>
+
+                    <!-- ESTADO -->
+                    <td>
+                        <span class="estado {{ s.estado }}">
+                            {{ s.estado }}
+                        </span>
+                    </td>
+
+                    <!-- TÉCNICO ASIGNADO -->
+                    <td>
+                        {% if s.tecnico_nombre %}
+                            <span class="badge-tecnico">
+                                {{ s.tecnico_nombre }} {{ s.tecnico_apellido }}
+                            </span>
+                        {% else %}
+                            <span class="badge-none">
+                                Sin asignar
+                            </span>
+                        {% endif %}
+                    </td>
+
+                    <!-- ASIGNAR TÉCNICO -->
+                    <td>
+                        <form action="/admin/asignar" method="POST">
+                            <input type="hidden" name="solicitud_id" value="{{ s.id }}">
+
+                            <select name="tecnico_id" required
+                                {% if s.tecnico_id %}disabled{% endif %}>
+
+                                <option value="">Seleccionar técnico</option>
+
+                                {% for t in tecnicos %}
+                                <option value="{{ t.id }}"
+                                    {% if s.tecnico_id == t.id %}selected{% endif %}>
+                                    {{ t.nombre }} {{ t.apellido }}
+                                </option>
+                                {% endfor %}
+
+                            </select>
+
+                            <button class="btn-asignar">
+                                {% if s.tecnico_id %}
+                                    Reasignar
+                                {% else %}
+                                    Asignar
+                                {% endif %}
+                            </button>
+                        </form>
+                    </td>
+
+                    <!-- CAMBIAR ESTADO -->
+                    <td>
+                        <form action="/admin/estado" method="POST">
+                            <input type="hidden" name="solicitud_id" value="{{ s.id }}">
+
+                            <select name="estado">
+                                <option value="pendiente" {% if s.estado == 'pendiente' %}selected{% endif %}>Pendiente</option>
+                                <option value="revision" {% if s.estado == 'revision' %}selected{% endif %}>Revisión</option>
+                                <option value="en_reparacion" {% if s.estado == 'en_reparacion' %}selected{% endif %}>En reparación</option>
+                                <option value="finalizado" {% if s.estado == 'finalizado' %}selected{% endif %}>Finalizado</option>
+                            </select>
+
+                            <button class="btn-estado">Actualizar</button>
+                        </form>
+                    </td>
+
+                </tr>
+                {% endfor %}
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+{% endblock %}

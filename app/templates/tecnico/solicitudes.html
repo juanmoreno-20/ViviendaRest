@@ -1,0 +1,155 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<link rel="stylesheet" href="{{ url_for('static', filename='css/tecnico/solicitudes_tecnico.css') }}">
+
+<div class="container">
+
+    <h2 class="title">🛠️ Panel Técnico</h2>
+
+    <div class="card-table">
+
+        <table class="table-tech">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Solicitud</th>
+                    <th>Estado</th>
+                    <th>Evidencias</th>
+                    <th>Ubicación</th>
+                    <th>Barrio</th>
+                    <th>Acciones</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for s in solicitudes %}
+                <tr>
+
+                    <!-- ID -->
+                    <td>#{{ s.id }}</td>
+
+                    <!-- INFORMACIÓN -->
+                    <td>
+                        <div class="info">
+                            <strong>{{ s.titulo }}</strong>
+                            <span>{{ s.nombre }} {{ s.apellido }}</span>
+                        </div>
+                    </td>
+
+                    <!-- ESTADO -->
+                    <td>
+                        <span class="badge {{ s.estado }}">
+                            {{ s.estado }}
+                        </span>
+                    </td>
+
+                    <!-- EVIDENCIAS -->
+                    <td>
+                        <div class="evidencias">
+
+                            {% if s.imagenes %}
+                                {% for img in s.imagenes %}
+                                    <img 
+                                        src="/ciudadano/imagen/{{ img.id }}" 
+                                        class="img-evidencia"
+                                    >
+                                {% endfor %}
+                            {% else %}
+                                <span class="sin-evidencia">
+                                    Sin evidencia
+                                </span>
+                            {% endif %}
+
+                        </div>
+                    </td>
+
+                    <!-- UBICACIÓN -->
+                    <td>
+
+                        {% if s.direccion %}
+
+                        <a 
+                            href="https://www.google.com/maps/search/?api=1&query={{ s.direccion | urlencode }}"
+                            target="_blank"
+                            class="btn-map"
+                        >
+                            📍 Ubicación
+                        </a>
+
+                        {% else %}
+
+                        <span class="sin-evidencia">
+                            Sin dirección
+                        </span>
+
+                        {% endif %}
+
+                    </td>
+
+                    <!-- BARRIO -->
+                    <td>
+                        <span class="badge-barrio">
+                            {{ s.barrio }}
+                        </span>
+                    </td>
+
+                    <!-- ACCIONES -->
+                    <td>
+
+                        <!-- CAMBIAR ESTADO -->
+                        <form action="/tecnico/estado" method="POST" class="form-estado">
+
+                            <input 
+                                type="hidden" 
+                                name="solicitud_id" 
+                                value="{{ s.id }}"
+                            >
+
+                            <select name="estado">
+
+                                <option value="pendiente">
+                                    Pendiente
+                                </option>
+
+                                <option value="revision">
+                                    Revisión
+                                </option>
+
+                                <option value="en_reparacion">
+                                    En reparación
+                                </option>
+
+                                <option value="finalizado">
+                                    Finalizado
+                                </option>
+
+                            </select>
+
+                            <button class="btn-primary">
+                                Actualizar
+                            </button>
+
+                        </form>
+
+                        <!-- DETALLE -->
+                        <a 
+                            href="/tecnico/detalle/{{ s.id }}" 
+                            class="btn-success"
+                        >
+                            Ver detalle
+                        </a>
+
+                    </td>
+
+                </tr>
+                {% endfor %}
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+{% endblock %}

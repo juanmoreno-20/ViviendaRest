@@ -1,0 +1,109 @@
+body {
+    margin: 0;
+    height: 100vh;
+    background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+.container-login {
+    width: 900px;
+    height: 500px;
+    display: flex;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0px 10px 40px rgba(0,0,0,0.5);
+}
+
+/* PANEL IZQUIERDO */
+.left-panel {
+    width: 40%;
+    background: rgba(255,255,255,0.05);
+    backdrop-filter: blur(15px);
+    padding: 40px;
+    color: #fff;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.left-panel h2 {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.form-control {
+    background: transparent;
+    border: 1px solid rgba(255,255,255,0.3);
+    color: #fff;
+}
+
+.form-control::placeholder {
+    color: rgba(255,255,255,0.6);
+}
+
+.btn-login {
+    background: #00c6ff;
+    border: none;
+    color: #fff;
+    font-weight: bold;
+}
+
+.btn-login:hover {
+    background: #0072ff;
+}
+
+/* PANEL DERECHO */
+.right-panel {
+    width: 60%;
+    background: linear-gradient(135deg, #1f4037, #99f2c8);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    text-align: center;
+    padding: 40px;
+}
+
+.right-panel h1 {
+    font-size: 40px;
+    font-weight: bold;
+}
+
+.right-panel p {
+    opacity: 0.8;
+}
+
+a {
+    color: #00c6ff;
+    text-decoration: none;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+.link-reset{
+    color: #60a5fa;
+    text-decoration: none;
+    font-size: 14px;
+    transition: 0.3s;
+}
+
+.link-reset:hover{
+    color: #93c5fd;
+    text-decoration: underline;
+}
+
+@media (max-width: 768px) {
+    .container-login {
+        flex-direction: column;
+        height: auto;
+    }
+
+    .left-panel, .right-panel {
+        width: 100%;
+    }
+}

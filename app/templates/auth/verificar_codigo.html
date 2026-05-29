@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Verificar código</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        body{
+            background: #020617;
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            height:100vh;
+        }
+        .card{
+            width:400px;
+            background:#0f172a;
+            padding:35px;
+            border-radius:16px;
+            color:white;
+        }
+    </style>
+</head>
+
+<body>
+<div class="card">
+    <h3 class="mb-4">🔐 Verificar código</h3>
+
+    <form method="POST">
+
+        <input type="text"
+               name="codigo"
+               class="form-control mb-3"
+               placeholder="Código de recuperación"
+               required>
+
+        <button class="btn btn-primary w-100">
+            Verificar
+        </button>
+
+    </form>
+
+</div>
+
+</body>
+</html>

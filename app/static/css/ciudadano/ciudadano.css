@@ -1,0 +1,55 @@
+body {
+    background: #020617;
+    color: white;
+}
+
+/* CARD */
+.card-solicitud {
+    background: #0f172a;
+    padding: 20px;
+    border-radius: 12px;
+    border: 1px solid #1e293b;
+    transition: 0.3s;
+}
+
+.card-solicitud:hover {
+    transform: translateY(-5px);
+}
+
+/* TITULO */
+.titulo {
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+/* IMÁGENES */
+.imagenes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.img-preview {
+    width: 120px;
+    height: 120px;
+    object-fit: cover;
+    border-radius: 10px;
+    border: 2px solid #1e293b;
+}
+
+/* ESTADOS */
+.estado-pendiente {
+    background: gray;
+}
+
+.estado-revision {
+    background: orange;
+}
+
+.estado-en_reparacion {
+    background: purple;
+}
+
+.estado-finalizado {
+    background: green;
+}

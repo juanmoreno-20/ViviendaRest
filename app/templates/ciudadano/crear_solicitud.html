@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<div class="card shadow p-4">
+    <h4>➕ Nueva Solicitud</h4>
+
+    <form method="POST" enctype="multipart/form-data">
+
+        <input type="text" name="titulo" class="form-control mb-3" placeholder="Título" required>
+
+        <textarea name="descripcion" class="form-control mb-3" placeholder="Descripción" required></textarea>
+
+        <input type="text" name="direccion" class="form-control mb-3" placeholder="Dirección" required>
+
+        <input type="text" name="barrio" class="form-control mt-3" placeholder="Barrio" required>
+
+        <label>📷 Evidencias</label>
+        <input type="file" name="evidencias" multiple class="form-control mb-3">
+
+        <button class="btn btn-success">Guardar</button>
+        <a href="/ciudadano/dashboard" class="btn btn-secondary">Cancelar</a>
+
+    </form>
+</div>
+
+{% endblock %}

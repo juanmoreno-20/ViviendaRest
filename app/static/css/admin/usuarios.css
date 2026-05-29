@@ -1,0 +1,125 @@
+/* CONTENEDOR */
+.container {
+    padding: 20px;
+}
+
+/* HEADER */
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.header h2 {
+    color: #e2e8f0;
+}
+
+/* BUSCADOR */
+#searchInput {
+    padding: 8px 12px;
+    background: #020617;
+    border: 1px solid #334155;
+    border-radius: 6px;
+    color: white;
+    outline: none;
+}
+
+#searchInput:focus {
+    border-color: #3b82f6;
+}
+
+/* TABLA */
+.table-container {
+    background: rgba(15, 23, 42, 0.95);
+    padding: 20px;
+    border-radius: 14px;
+    border: 1px solid #1e293b;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+}
+
+/* TABLA */
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+/* HEADER */
+thead {
+    background: #1e293b;
+    color: #94a3b8;
+    text-transform: uppercase;
+    font-size: 12px;
+}
+
+th {
+    padding: 14px;
+    text-align: left;
+}
+
+/* FILAS */
+td {
+    padding: 14px;
+    border-bottom: 1px solid #1e293b;
+}
+
+/* HOVER */
+tbody tr {
+    transition: 0.2s;
+}
+
+tbody tr:hover {
+    background: rgba(59,130,246,0.08);
+    transform: scale(1.01);
+}
+
+/* USUARIO */
+.user-info {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.avatar {
+    width: 35px;
+    height: 35px;
+    background: #3b82f6;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    color: white;
+}
+
+/* ROLES */
+.rol {
+    padding: 5px 12px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: capitalize;
+}
+
+/* COLORES */
+.admin {
+    background: #ef4444;
+    color: white;
+}
+
+.ciudadano {
+    background: #64748b;
+    color: white;
+}
+
+.tecnico {
+    background: #22c55e;
+    color: black;
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+    table {
+        font-size: 12px;
+    }
+}

@@ -1,0 +1,83 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<link rel="stylesheet" href="{{ url_for('static', filename='css/tecnico/estadisticas.css') }}">
+
+<h2 class="title">📊 Dashboard</h2>
+
+<div class="kpi-grid">
+
+    <div class="kpi blue">
+        <span>Total</span>
+        <h2>{{ total }}</h2>
+    </div>
+
+    <div class="kpi green">
+        <span>Eficiencia</span>
+        <h2>{{ eficiencia }}%</h2>
+    </div>
+
+    <div class="kpi purple">
+        <span>SLA (días)</span>
+        <h2>{{ tiempo_promedio }}</h2>
+    </div>
+
+    <div class="kpi orange">
+        <span>Backlog</span>
+        <h2>{{ backlog }}</h2>
+    </div>
+
+    <div class="kpi red">
+        <span>Atrasadas</span>
+        <h2>{{ atrasadas }}</h2>
+    </div>
+
+    <div class="kpi score">
+        <span>Score</span>
+        <h2>{{ score }}</h2>
+    </div>
+
+</div>
+
+{% if atrasadas > 0 %}
+<div class="alert-box">
+    ⚠️ Riesgo operativo: {{ atrasadas }} solicitudes atrasadas
+</div>
+{% endif %}
+
+<div class="charts">
+
+    <div class="chart-card">
+        <h6>Distribución</h6>
+        <div class="chart-box">
+            <canvas id="chartEstados"></canvas>
+        </div>
+    </div>
+
+    <div class="chart-card">
+        <h6>Productividad</h6>
+        <div class="chart-box">
+            <canvas id="chartBar"></canvas>
+        </div>
+    </div>
+
+    <div class="chart-card full">
+        <h6>Tendencia</h6>
+        <div class="chart-box">
+            <canvas id="chartLine"></canvas>
+        </div>
+    </div>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script>
+    const estadosData = {{ stats | tojson }};
+    const fechasLabels = {{ fechas_labels | tojson }};
+    const fechasValores = {{ fechas_valores | tojson }};
+</script>
+
+<script src="{{ url_for('static', filename='js/estadisticas.js') }}"></script>
+
+{% endblock %}

@@ -1,0 +1,165 @@
+.container {
+    padding: 30px;
+}
+
+/* TITULO */
+.title {
+    font-size: 26px;
+    margin-bottom: 20px;
+}
+
+/* CARD */
+.card-table {
+    background: #0f172a;
+    padding: 20px;
+    border-radius: 14px;
+    border: 1px solid #1e293b;
+}
+
+/* TABLA */
+.table-tech {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.table-tech th {
+    text-align: left;
+    color: #94a3b8;
+    padding: 12px;
+}
+
+.table-tech td {
+    padding: 14px;
+    border-top: 1px solid #1e293b;
+}
+
+.table-tech tr:hover {
+    background: #1e293b;
+}
+
+/* INFO */
+.info strong {
+    display: block;
+    font-size: 14px;
+}
+
+.info span {
+    font-size: 12px;
+    color: #94a3b8;
+}
+
+/* BADGES */
+.badge {
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+/* ESTADOS */
+.pendiente {
+    background: #64748b;
+    color: white;
+}
+
+.revision {
+    background: #f59e0b;
+    color: black;
+}
+
+.en_reparacion {
+    background: #8b5cf6;
+    color: white;
+}
+
+.finalizado {
+    background: #22c55e;
+    color: #022c22;
+}
+
+/* EVIDENCIAS */
+.evidencias {
+    display: flex;
+    gap: 5px;
+}
+
+.img-evidencia {
+    width: 50px;
+    height: 50px;
+    object-fit: cover;
+    border-radius: 6px;
+    border: 1px solid #334155;
+}
+
+.sin-evidencia {
+    color: #64748b;
+    font-size: 12px;
+}
+
+/* FORM */
+.form-estado {
+    display: flex;
+    gap: 5px;
+    margin-bottom: 5px;
+}
+
+select {
+    background: #020617;
+    color: white;
+    border: 1px solid #334155;
+    padding: 5px;
+    border-radius: 6px;
+}
+
+/* BOTONES */
+.btn-primary {
+    background: #3b82f6;
+    color: white;
+    border: none;
+    padding: 6px 10px;
+    border-radius: 6px;
+}
+
+.btn-success {
+    display: inline-block;
+    background: #22c55e;
+    color: #022c22;
+    padding: 6px 10px;
+    border-radius: 6px;
+    text-decoration: none;
+}
+
+/* =========================
+   BOTÓN GOOGLE MAPS
+========================= */
+
+.btn-map{
+    background: linear-gradient(135deg, #0ea5e9, #2563eb);
+    color: white;
+    padding: 10px 16px;
+    border-radius: 10px;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 600;
+    display: inline-block;
+    transition: 0.3s ease;
+    border: none;
+    box-shadow: 0 4px 12px rgba(37,99,235,0.3);
+}
+
+.btn-map:hover{
+    transform: translateY(-2px);
+    background: linear-gradient(135deg, #0284c7, #1d4ed8);
+    box-shadow: 0 6px 18px rgba(37,99,235,0.45);
+    color: white;
+} 
+
+.badge-barrio{
+    background: rgba(59,130,246,0.15);
+    color: #60a5fa;
+    padding: 8px 14px;
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: 600;
+    border: 1px solid rgba(96,165,250,0.25);
+}

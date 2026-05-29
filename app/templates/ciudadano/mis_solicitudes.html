@@ -1,0 +1,66 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<link rel="stylesheet" href="{{ url_for('static', filename='css/ciudadano/ciudadano.css') }}">
+
+<div class="container mt-4">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2>📋 Mis Solicitudes</h2>
+        <a href="/ciudadano/dashboard" class="btn btn-secondary">⬅ Volver</a>
+    </div>
+
+    {% if solicitudes %}
+
+    <div class="row">
+
+        {% for s in solicitudes %}
+        <div class="col-md-6 mb-4">
+
+            <div class="card-solicitud">
+
+                <h5 class="titulo">{{ s.titulo }}</h5>
+
+                <p>
+                    <strong>Estado:</strong>
+                    <span class="badge estado-{{ s.estado }}">
+                        {{ s.estado }}
+                    </span>
+                </p>
+
+                <p><strong>Dirección:</strong> {{ s.direccion }}</p>
+
+                <p>
+                    <strong>Fecha:</strong>
+                    {{ s.fecha_creacion }}
+                </p>
+
+                <div>
+                    <strong>Evidencias:</strong>
+                    <div class="imagenes">
+
+                        {% if s.imagenes and s.imagenes|length > 0 %}
+                            {% for img in s.imagenes %}
+                                <img src="/ciudadano/imagen/{{ img.id }}" class="img-preview">
+                            {% endfor %}
+                        {% else %}
+                            <p class="text-muted">Sin imágenes</p>
+                        {% endif %}
+
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+        {% endfor %}
+
+    </div>
+
+    {% else %}
+        <p>No tienes solicitudes registradas.</p>
+    {% endif %}
+
+</div>
+
+{% endblock %}

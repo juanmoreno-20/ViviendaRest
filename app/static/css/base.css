@@ -1,0 +1,49 @@
+body {
+    background: #020617;
+    color: white;
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+/* NAVBAR */
+.navbar-custom {
+    background: #0f172a;
+    border-bottom: 1px solid #1e293b;
+}
+
+.btn-toggle {
+    background: #1e293b;
+    color: white;
+    border: none;
+    padding: 6px 10px;
+    border-radius: 6px;
+}
+
+.btn-toggle:hover {
+    background: #3b82f6;
+}
+
+.btn-logout {
+    background: #ef4444;
+    color: white;
+    border: none;
+}
+
+.btn-logout:hover {
+    background: #dc2626;
+}
+
+/* CONTENIDO */
+.content {
+    padding: 30px;
+    transition: 0.3s;
+}
+
+.content.shift {
+    margin-left: 220px;
+}
+
+/* CUANDO SIDEBAR ABIERTO */
+.content.shift {
+    margin-left: 220px;
+}

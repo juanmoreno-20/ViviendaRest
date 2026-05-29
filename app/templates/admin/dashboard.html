@@ -1,0 +1,97 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<link rel="stylesheet" href="{{ url_for('static', filename='css/admin/dashboard.css') }}">
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<div class="main">
+
+<h2 class="mb-4">📊 Dashboard</h2>
+
+<!-- KPIs -->
+<div class="kpis">
+    <div class="kpi-card">
+        <h6>Total</h6>
+        <h3>{{ total }}</h3>
+    </div>
+
+    <div class="kpi-card">
+        <h6>Pendientes</h6>
+        <h3>{{ estados.pendiente }}</h3>
+    </div>
+
+    <div class="kpi-card">
+        <h6>Revisión</h6>
+        <h3>{{ estados.revision }}</h3>
+    </div>
+
+    <div class="kpi-card">
+        <h6>En reparación</h6>
+        <h3>{{ estados.en_reparacion }}</h3>
+    </div>
+
+    <div class="kpi-card">
+        <h6>Finalizadas</h6>
+        <h3>{{ estados.finalizado }}</h3>
+    </div>
+</div>
+
+<!-- FILTROS -->
+<form method="GET" class="filters">
+
+    <!-- TECNICO -->
+    <select name="tecnico_id">
+        <option value="">Todos los técnicos</option>
+        {% for t in tecnicos %}
+        <option value="{{ t.id }}"
+            {% if tecnico_id == t.id|string %}selected{% endif %}>
+            {{ t.nombre }}
+        </option>
+        {% endfor %}
+    </select>
+
+    <!-- ESTADO -->
+    <select name="estado">
+        <option value="">Todos los estados</option>
+        <option value="pendiente" {% if estado=='pendiente' %}selected{% endif %}>Pendiente</option>
+        <option value="revision" {% if estado=='revision' %}selected{% endif %}>Revisión</option>
+        <option value="en_reparacion" {% if estado=='en_reparacion' %}selected{% endif %}>En reparación</option>
+        <option value="finalizado" {% if estado=='finalizado' %}selected{% endif %}>Finalizado</option>
+    </select>
+
+    <!-- FECHAS -->
+    <input type="date" name="fecha_inicio" value="{{ fecha_inicio }}">
+    <input type="date" name="fecha_fin" value="{{ fecha_fin }}">
+
+    <button class="btn btn-primary">Filtrar</button>
+
+</form>
+
+<!-- GRÁFICAS PRINCIPALES -->
+<div class="charts">
+    <div class="chart-box">
+        <canvas id="chartEstados"></canvas>
+    </div>
+
+    <div class="chart-box">
+        <canvas id="chartTotal"></canvas>
+    </div>
+</div>
+
+<!-- HISTÓRICO -->
+<div class="chart-full">
+    <canvas id="chartFechas"></canvas>
+</div>
+
+</div>
+
+<!-- VARIABLES PARA JS -->
+<script>
+    const estadosData = {{ estados | tojson }};
+    const fechasLabels = {{ fechas_labels | tojson }};
+    const fechasValores = {{ fechas_valores | tojson }};
+</script>
+
+<script src="{{ url_for('static', filename='js/admin.js') }}"></script>
+
+{% endblock %}

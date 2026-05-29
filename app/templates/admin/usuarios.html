@@ -1,0 +1,69 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<link rel="stylesheet" href="{{ url_for('static', filename='css/admin/usuarios.css') }}">
+
+<div class="container">
+
+    <div class="header">
+        <h2>👥 Gestión de Usuarios</h2>
+
+        <!-- BUSCADOR -->
+        <input type="text" id="searchInput" placeholder="Buscar usuario...">
+    </div>
+
+    <div class="table-container">
+
+        <table id="tablaUsuarios">
+
+            <thead>
+                <tr>
+                    <th>Nombre</th>
+                    <th>Correo</th>
+                    <th>Rol</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for u in usuarios %}
+                <tr>
+                    <td>
+                        <div class="user-info">
+                            <div class="avatar">
+                                {{ u.nombre[0] }}
+                            </div>
+                            <span>{{ u.nombre }} {{ u.apellido }}</span>
+                        </div>
+                    </td>
+
+                    <td>{{ u.correo }}</td>
+
+                    <td>
+                        <span class="rol {{ u.rol }}">
+                            {{ u.rol }}
+                        </span>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+<!-- BUSCADOR JS -->
+<script>
+document.getElementById("searchInput").addEventListener("keyup", function () {
+    let value = this.value.toLowerCase();
+    let rows = document.querySelectorAll("#tablaUsuarios tbody tr");
+
+    rows.forEach(row => {
+        let text = row.innerText.toLowerCase();
+        row.style.display = text.includes(value) ? "" : "none";
+    });
+});
+</script>
+
+{% endblock %}

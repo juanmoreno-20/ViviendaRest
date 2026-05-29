@@ -1,0 +1,177 @@
+/* CONTENEDOR */
+.table-container {
+    background: rgba(15, 23, 42, 0.95);
+    padding: 25px;
+    border-radius: 16px;
+    border: 1px solid #1e293b;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+    backdrop-filter: blur(6px);
+}
+
+/* TITULO */
+.title {
+    margin-bottom: 20px;
+    font-size: 26px;
+    font-weight: 600;
+    color: #e2e8f0;
+}
+
+/* TABLA */
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+/* HEADER */
+thead {
+    background: #1e293b;
+    color: #cbd5f5;
+    text-transform: uppercase;
+    font-size: 13px;
+    letter-spacing: 0.5px;
+}
+
+th {
+    padding: 14px;
+    text-align: left;
+}
+
+/* FILAS */
+td {
+    padding: 14px;
+    border-bottom: 1px solid #1e293b;
+    font-size: 14px;
+}
+
+tbody tr {
+    transition: all 0.2s ease;
+}
+
+tbody tr:hover {
+    background: rgba(59, 130, 246, 0.08);
+    transform: scale(1.01);
+}
+
+/* ESTADOS */
+.estado {
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: capitalize;
+}
+
+.pendiente {
+    background: #475569;
+    color: #fff;
+}
+
+.revision {
+    background: #f59e0b;
+    color: #000;
+}
+
+.en_reparacion {
+    background: #8b5cf6;
+    color: #fff;
+}
+
+.finalizado {
+    background: #22c55e;
+    color: #000;
+}
+
+/* BADGES */
+.badge-tecnico {
+    background: #22c55e;
+    color: #022c22;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.badge-none {
+    background: #64748b;
+    color: white;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+}
+
+/* SELECT */
+select {
+    background: #020617;
+    color: white;
+    border: 1px solid #334155;
+    padding: 6px;
+    border-radius: 6px;
+}
+
+/* BOTONES */
+.btn-asignar {
+    background: #3b82f6;
+    color: white;
+    border: none;
+    padding: 6px 12px;
+    border-radius: 6px;
+    margin-left: 5px;
+}
+
+.btn-estado {
+    background: #f59e0b;
+    color: black;
+    border: none;
+    padding: 6px 12px;
+    border-radius: 6px;
+}
+
+.btn-accion {
+    padding: 6px 12px;
+    border-radius: 6px;
+    border: none;
+    font-size: 13px;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+/* BOTÓN ASIGNAR */
+.btn-asignar {
+    background: linear-gradient(135deg, #3b82f6, #2563eb);
+    color: white;
+}
+
+.btn-asignar:hover {
+    background: linear-gradient(135deg, #2563eb, #1d4ed8);
+    transform: translateY(-1px);
+}
+
+/* BOTÓN ACTUALIZAR */
+.btn-estado {
+    background: linear-gradient(135deg, #f59e0b, #d97706);
+    color: black;
+    font-weight: 600;
+}
+
+.btn-estado:hover {
+    background: linear-gradient(135deg, #d97706, #b45309);
+    transform: translateY(-1px);
+}
+
+/* FORM INLINE */
+form {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+/* RESPONSIVE */
+@media (max-width: 900px) {
+    table {
+        font-size: 12px;
+    }
+
+    td, th {
+        padding: 8px;
+    }
+}

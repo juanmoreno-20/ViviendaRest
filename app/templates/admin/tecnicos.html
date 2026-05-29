@@ -1,0 +1,80 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<link rel="stylesheet" href="{{ url_for('static', filename='css/admin/tecnicos.css') }}">
+
+<div class="container">
+
+    <h2 class="title">👨‍🔧 Gestión de Técnicos</h2>
+
+    <!-- BOTÓN -->
+    <button class="btn-toggle" onclick="toggleForm()">
+        ➕ Crear Técnico
+    </button>
+
+    <!-- FORMULARIO OCULTO -->
+    <div id="formTecnico" class="card-form hidden">
+
+        <h5>Nuevo Técnico</h5>
+
+        <form method="POST">
+
+            <input type="text" name="nombre" placeholder="Nombre" required>
+            <input type="text" name="apellido" placeholder="Apellido" required>
+            <input type="email" name="correo" placeholder="Correo" required>
+            <input type="text" name="celular" placeholder="Celular" required>
+            <input type="password" name="password" placeholder="Contraseña" required>
+
+            <button class="btn-crear">Guardar Técnico</button>
+
+        </form>
+
+    </div>
+
+    <!-- TABLA -->
+    <div class="table-container">
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Nombre</th>
+                    <th>Apellido</th>
+                    <th>Correo</th>
+                    <th>Celular</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% if tecnicos %}
+                    {% for t in tecnicos %}
+                    <tr>
+                        <td>{{ t.nombre }}</td>
+                        <td>{{ t.apellido }}</td>
+                        <td>{{ t.correo }}</td>
+                        <td>{{ t.celular }}</td>
+                    </tr>
+                    {% endfor %}
+                {% else %}
+                    <tr>
+                        <td colspan="5" class="empty">
+                            No hay técnicos registrados
+                        </td>
+                    </tr>
+                {% endif %}
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+<!-- JS -->
+<script>
+function toggleForm() {
+    const form = document.getElementById("formTecnico");
+    form.classList.toggle("hidden");
+}
+</script>
+
+{% endblock %}
